@@ -1,38 +1,202 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OTT Predictor - Preview</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DKNH STUDIO</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#081426;color:#edf7ff;font:16px system-ui,Arial}main{max-width:720px;margin:auto;padding:20px 14px 40px}.hero{text-align:center;padding:18px 8px}.logo{font-size:34px}.hero h1{margin:6px 0;font-size:25px}.sub,.hint{color:#a8bfd2;font-size:13px;line-height:1.5}.card{background:#10233d;border:1px solid #294b6c;border-radius:17px;padding:16px;margin:13px 0}h2{font-size:17px;margin:0 0 12px}label{display:block;color:#a8bfd2;font-size:13px;margin:8px 0 6px}input,select{width:100%;background:#08182b;border:1px solid #365878;color:white;border-radius:10px;padding:12px;font:inherit}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}button{border:0;border-radius:11px;padding:12px 14px;font-weight:700;background:linear-gradient(135deg,#22c7ed,#1679ce);color:#061727;cursor:pointer}.secondary{background:#203d5b;color:white;border:1px solid #41617e}.danger{background:#542d3a;color:#ffe1e4}.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.moves button{background:#0a1b30;color:white;border:1px solid #365878;padding:14px 4px}.moves button b{display:block;font-size:25px}.moves button.active{border:2px solid #24c6ef;background:#123c58}.result{background:#081a2c;border:1px solid #2c4e6e;border-radius:13px;padding:15px;line-height:1.6}.big{font-size:30px;font-weight:800;color:#35d1f3}.meter{height:9px;border-radius:10px;background:#233b54;overflow:hidden;margin:8px 0}.meter span{display:block;height:100%;background:#25c6ed;width:0}.list{display:grid;gap:7px}.item{background:#0a1b30;border:1px solid #294b6c;border-radius:10px;padding:10px;font-size:14px}.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1}.fine{font-size:12px;color:#91a9bd;margin-top:10px}@media(max-width:430px){.row{flex-direction:column}}
-</style></head>
-<body><main>
-<header class="hero"><div class="logo">✊ ✌️ ✋</div><h1>OTT PREDICTOR</h1><div class="sub">Phân tích lịch sử Kéo – Búa – Bao</div></header>
-<section class="card"><h2>🏠 Phiên theo dõi</h2><label>Mã phòng (chỉ để ghi nhãn)</label><input id="room" placeholder="Ví dụ: 29902" inputmode="numeric"><p class="hint">Tool không kết nối bot Bear và không đọc được nước đi bí mật qua mã phòng.</p></section>
-<section class="card"><h2>📥 Ghi nước đi đối thủ đã công khai</h2><div class="moves" id="moves"><button data-m="keo"><b>✌️</b>Kéo</button><button data-m="bua"><b>✊</b>Búa</button><button data-m="bao"><b>✋</b>Bao</button></div><div class="actions"><button id="add">Thêm vào lịch sử</button><button class="secondary" id="undo">Hoàn tác</button></div><p class="hint">Chỉ nhập các nước đã biết từ trận trước hoặc kết quả công khai.</p></section>
-<section class="card"><h2>🔮 Dự đoán tham khảo lượt tiếp theo</h2><div class="result" id="prediction">Hãy nhập lịch sử đối thủ để bắt đầu phân tích.</div><button id="predict" style="width:100%;margin-top:11px">Phân tích / cập nhật dự đoán</button><div class="fine">Dự đoán dựa trên tần suất và xu hướng chuyển tiếp trong lịch sử đã nhập; không phải đọc trước lựa chọn thật.</div></section>
-<section class="card"><h2>🗂️ Lịch sử đã nhập</h2><div id="history" class="list"><div class="hint">Chưa có dữ liệu.</div></div><div class="actions"><button class="danger" id="clear">Xóa lịch sử</button></div></section>
-<footer class="fine" style="text-align:center">Chạy độc lập trên trình duyệt • Không gửi dữ liệu ra ngoài</footer>
-</main>
-<script>
-const label={keo:"✌️ Kéo",bua:"✊ Búa",bao:"✋ Bao"},counter={keo:"bua",bua:"bao",bao:"keo"};
-let history=[],selected=null;
-const $=x=>document.getElementById(x);
-document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{selected=b.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("active",x===b));});
-function add(){if(!selected){alert("Hãy chọn nước đi đã biết.");return}history.push(selected);selected=null;document.querySelectorAll("[data-m]").forEach(x=>x.classList.remove("active"));render();predict();}
-function render(){$("history").innerHTML=history.length?history.map((m,i)=>`<div class="item">Lượt ${i+1}: ${label[m]}</div>`).join(""):'<div class="hint">Chưa có dữ liệu.</div>'}
-function predict(){
- if(!history.length){$("prediction").textContent="Chưa có lịch sử để phân tích.";return}
- let counts={keo:0,bua:0,bao:0};history.forEach(x=>counts[x]++);
- let ranked=Object.entries(counts).sort((a,b)=>b[1]-a[1]);let top=ranked[0][0],total=history.length;
- let nextCounts={keo:0,bua:0,bao:0},last=history[history.length-1];
- for(let i=0;i<history.length-1;i++)if(history[i]===last)nextCounts[history[i+1]]++;
- let trans=Object.entries(nextCounts).sort((a,b)=>b[1]-a[1]),useTransition=trans[0][1]>=2;
- let guess=useTransition?trans[0][0]:top,answer=counter[guess];
- let confidence=useTransition?Math.round(trans[0][1]/Object.values(nextCounts).reduce((a,b)=>a+b,0)*100):Math.round(ranked[0][1]/total*100);
- let reliability=total<5?"Rất thấp":total<12?"Thấp":"Chỉ là tham khảo";
- $("prediction").innerHTML=`<div class="hint">Mã phiên: ${escapeHtml($("room").value||"Chưa nhập")} · Dữ liệu: ${total} nước</div><div class="big">${label[guess]}</div><b>Nước đối thủ có thể chọn nhiều nhất theo mẫu đã ghi</b><br>Gợi ý khắc chế: <b>${label[answer]}</b><div class="meter"><span style="width:${confidence}%"></span></div><b>Mức xuất hiện trong mẫu: ${confidence}%</b><br><span class="hint">Độ tin cậy thực tế: ${reliability}. ${useTransition?"Dựa trên nước thường xuất hiện sau lựa chọn gần nhất.":"Dựa trên tần suất chung."}</span><hr style="border-color:#294b6c"><span class="hint">Kéo: ${counts.keo} · Búa: ${counts.bua} · Bao: ${counts.bao}</span>`;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#071426;
+ color:white;
+ overflow-x:hidden;
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("add").onclick=add;$("predict").onclick=predict;$("undo").onclick=()=>{history.pop();render();predict()};$("clear").onclick=()=>{if(confirm("Xóa toàn bộ lịch sử?")){history=[];render();predict()}};render();
-</script></body></html>
+header{
+ height:75px;padding:0 6%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ background:#0c1d35;
+ border-bottom:1px solid #23476b;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:25px;font-weight:900;color:#39baff}
+.logo span{color:white}
+.menu-btn{font-size:27px;cursor:pointer}
+.sidebar{
+ position:fixed;top:0;left:-280px;
+ width:270px;height:100%;
+ background:#0d203a;padding:30px;
+ z-index:20;transition:.3s;
+ border-right:1px solid #2676ad;
+}
+.sidebar.active{left:0}
+.sidebar h2{color:#42baff;margin-bottom:30px}
+.sidebar a{
+ display:block;color:white;text-decoration:none;
+ padding:15px;margin:8px 0;
+ background:#142d4b;border-radius:10px;
+ cursor:pointer;
+}
+.sidebar a:hover{background:#087bc4}
+.hero{
+ min-height:510px;padding:100px 8%;
+ display:flex;align-items:center;
+ background:radial-gradient(circle at 80% 30%,#124b7b,#071426 60%);
+}
+.hero h1{font-size:55px;margin-bottom:20px}
+.hero h1 span{color:#36baff}
+.hero p{color:#b8cde2;line-height:1.8;max-width:550px}
+.btn{
+ display:inline-block;margin-top:25px;
+ padding:14px 27px;border:0;border-radius:9px;
+ background:#149be9;color:white;
+ font-weight:bold;cursor:pointer;
+}
+.btn:hover{background:#0875b7}
+section{padding:55px 7%}
+.section-title{text-align:center;font-size:30px;margin-bottom:35px}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.card{
+ background:#102541;padding:28px;
+ border:1px solid #24486d;
+ border-radius:16px;transition:.3s;
+}
+.card:hover{transform:translateY(-7px);border-color:#36baff}
+.card h3{color:#43baff;margin-bottom:14px}
+.card p{color:#b7c8dc;line-height:1.6}
+.icon{font-size:35px;margin-bottom:15px}
+.login{
+ max-width:400px;margin:50px auto;
+ padding:30px;background:#102541;
+ border-radius:18px;display:none;
+}
+.login h2{text-align:center;margin-bottom:25px}
+.login input{
+ width:100%;padding:14px;margin:10px 0;
+ border-radius:8px;border:1px solid #31577b;
+ background:#071426;color:white;
+}
+.login button{width:100%}
+footer{
+ text-align:center;padding:25px;
+ color:#8faac4;background:#091a2e;
+}
+.overlay{
+ position:fixed;inset:0;background:#0008;
+ z-index:15;display:none;
+}
+.overlay.active{display:block}
+@media(max-width:600px){
+ .hero{padding:75px 7%;min-height:430px}
+ .hero h1{font-size:39px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">DKNH <span>STUDIO</span></div>
+ <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<nav class="sidebar" id="sidebar">
+ <h2>DKNH STUDIO</h2>
+ <a onclick="goHome()">⌂ Trang chủ</a>
+ <a onclick="showSection('services')">✦ Dịch vụ</a>
+ <a onclick="showSection('dashboard')">▦ Dashboard</a>
+ <a onclick="showLogin()">♙ Đăng nhập</a>
+ <a onclick="showSection('contact')">✉ Liên hệ</a>
+</nav>
+
+<main id="home">
+ <div class="hero">
+  <div>
+   <h1>WELCOME TO<br><span>DKNH STUDIO</span></h1>
+   <p>Nền tảng công nghệ sáng tạo. Thiết kế hiện đại, trải nghiệm mượt mà và những công cụ tiện ích dành cho bạn.</p>
+   <button class="btn" onclick="showSection('services')">Khám phá ngay →</button>
+   <button class="btn" onclick="showLogin()">Đăng nhập</button>
+  </div>
+ </div>
+
+ <section id="services">
+  <h2 class="section-title">DỊCH VỤ CỦA CHÚNG TÔI</h2>
+  <div class="cards">
+   <div class="card"><div class="icon">🎨</div><h3>Design Studio</h3><p>Công cụ thiết kế giao diện sáng tạo và hiện đại.</p></div>
+   <div class="card"><div class="icon">💻</div><h3>Web Development</h3><p>Xây dựng website chuyên nghiệp, tương thích mọi thiết bị.</p></div>
+   <div class="card"><div class="icon">⚙️</div><h3>Tools Center</h3><p>Khu vực tiện ích và các công cụ hỗ trợ.</p></div>
+   <div class="card"><div class="icon">🚀</div><h3>Projects</h3><p>Quản lý và giới thiệu các dự án nổi bật.</p></div>
+  </div>
+ </section>
+
+ <section id="dashboard">
+  <h2 class="section-title">STUDIO DASHBOARD</h2>
+  <div class="cards">
+   <div class="card"><h3>01 / Projects</h3><p>Quản lý dự án</p></div>
+   <div class="card"><h3>02 / Members</h3><p>Thành viên Studio</p></div>
+   <div class="card"><h3>03 / Settings</h3><p>Cài đặt hệ thống</p></div>
+  </div>
+ </section>
+
+ <div class="login" id="login">
+  <h2>ĐĂNG NHẬP</h2>
+  <input type="text" id="username" placeholder="Tên tài khoản">
+  <input type="password" id="password" placeholder="Mật khẩu">
+  <button class="btn" onclick="login()">Đăng nhập</button>
+  <p id="message" style="margin-top:15px;text-align:center"></p>
+ </div>
+
+ <section id="contact">
+  <h2 class="section-title">LIÊN HỆ</h2>
+  <div class="card" style="text-align:center">
+   <h3>DKNH STUDIO</h3>
+   <p>Cảm ơn bạn đã ghé thăm website!</p>
+  </div>
+ </section>
+</main>
+
+<footer>© 2026 DKNH STUDIO | Designed with passion</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('sidebar').classList.toggle('active');
+ document.getElementById('overlay').classList.toggle('active');
+}
+function closeMenu(){
+ document.getElementById('sidebar').classList.remove('active');
+ document.getElementById('overlay').classList.remove('active');
+}
+function showSection(id){
+ closeMenu();
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function goHome(){
+ closeMenu();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function showLogin(){
+ closeMenu();
+ document.getElementById('login').style.display='block';
+ document.getElementById('login').scrollIntoView({behavior:'smooth'});
+}
+function login(){
+ const user=document.getElementById('username').value.trim();
+ const pass=document.getElementById('password').value;
+ const msg=document.getElementById('message');
+ if(!user||!pass){
+  msg.style.color='#ff7777';
+  msg.textContent='Vui lòng nhập đầy đủ thông tin!';
+ }else{
+  msg.style.color='#42baff';
+  msg.textContent='Đây là giao diện demo. Cần máy chủ xác thực để đăng nhập thật.';
+ }
+}
+</script>
+</body>
+</html>
