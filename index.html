@@ -1,202 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DKNH STUDIO</title>
+<title>DKNH Studio — Liên Quân Account Checker</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- font-family:Arial,sans-serif;
- background:#071426;
- color:white;
- overflow-x:hidden;
-}
-header{
- height:75px;padding:0 6%;
- display:flex;align-items:center;
- justify-content:space-between;
- background:#0c1d35;
- border-bottom:1px solid #23476b;
- position:sticky;top:0;z-index:10;
-}
-.logo{font-size:25px;font-weight:900;color:#39baff}
-.logo span{color:white}
-.menu-btn{font-size:27px;cursor:pointer}
-.sidebar{
- position:fixed;top:0;left:-280px;
- width:270px;height:100%;
- background:#0d203a;padding:30px;
- z-index:20;transition:.3s;
- border-right:1px solid #2676ad;
-}
-.sidebar.active{left:0}
-.sidebar h2{color:#42baff;margin-bottom:30px}
-.sidebar a{
- display:block;color:white;text-decoration:none;
- padding:15px;margin:8px 0;
- background:#142d4b;border-radius:10px;
- cursor:pointer;
-}
-.sidebar a:hover{background:#087bc4}
-.hero{
- min-height:510px;padding:100px 8%;
- display:flex;align-items:center;
- background:radial-gradient(circle at 80% 30%,#124b7b,#071426 60%);
-}
-.hero h1{font-size:55px;margin-bottom:20px}
-.hero h1 span{color:#36baff}
-.hero p{color:#b8cde2;line-height:1.8;max-width:550px}
-.btn{
- display:inline-block;margin-top:25px;
- padding:14px 27px;border:0;border-radius:9px;
- background:#149be9;color:white;
- font-weight:bold;cursor:pointer;
-}
-.btn:hover{background:#0875b7}
-section{padding:55px 7%}
-.section-title{text-align:center;font-size:30px;margin-bottom:35px}
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
-}
-.card{
- background:#102541;padding:28px;
- border:1px solid #24486d;
- border-radius:16px;transition:.3s;
-}
-.card:hover{transform:translateY(-7px);border-color:#36baff}
-.card h3{color:#43baff;margin-bottom:14px}
-.card p{color:#b7c8dc;line-height:1.6}
-.icon{font-size:35px;margin-bottom:15px}
-.login{
- max-width:400px;margin:50px auto;
- padding:30px;background:#102541;
- border-radius:18px;display:none;
-}
-.login h2{text-align:center;margin-bottom:25px}
-.login input{
- width:100%;padding:14px;margin:10px 0;
- border-radius:8px;border:1px solid #31577b;
- background:#071426;color:white;
-}
-.login button{width:100%}
-footer{
- text-align:center;padding:25px;
- color:#8faac4;background:#091a2e;
-}
-.overlay{
- position:fixed;inset:0;background:#0008;
- z-index:15;display:none;
-}
-.overlay.active{display:block}
-@media(max-width:600px){
- .hero{padding:75px 7%;min-height:430px}
- .hero h1{font-size:39px}
-}
+:root{--blue:#2477e8;--blue2:#eaf3ff;--ink:#17243a;--muted:#718096;--line:#e5ebf3;--bg:#f4f7fb;--white:#fff;--green:#15966a;--gold:#d18a12;--shadow:0 12px 32px rgba(30,65,110,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,#fff 0%,#f2f8ff 70%,#e7f2ff 100%);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#145cc8,#55a5ff);display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;box-shadow:0 8px 18px #2477e833}.brand h1{font-size:17px;margin:0;letter-spacing:.4px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{background:#e9f8f1;color:#13845d;border:1px solid #c9efdf;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.hero{padding:30px 0 34px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.6px}.hero h2{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:9px 0 10px;letter-spacing:-1px}.hero h2 span{color:var(--blue)}.hero p{max-width:680px;color:var(--muted);margin:0}
+main{max-width:1180px;margin:auto;padding:24px 22px 50px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h3{font-size:16px;margin:0 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.drop{border:1.5px dashed #a9c9f5;background:#f7fbff;border-radius:14px;padding:25px 16px;text-align:center;transition:.2s}.drop.drag{background:#eaf3ff;border-color:var(--blue)}.upload-icon{width:46px;height:46px;border-radius:14px;background:#e5f1ff;color:var(--blue);display:grid;place-items:center;margin:0 auto 10px;font-size:23px}.drop strong{display:block}.drop small{display:block;color:var(--muted);margin:5px 0 14px}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;font-size:13px;transition:.15s}.btn.primary{background:var(--blue);color:white;box-shadow:0 5px 12px #2477e82b}.btn.secondary{background:#eef4fc;color:#31577f}.btn:disabled{opacity:.45;cursor:not-allowed}input[type=file]{display:none}.fileline{margin-top:12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.format{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{background:#f2f5f9;border:1px solid var(--line);padding:5px 9px;border-radius:7px;color:#607086;font-size:11px;font-weight:650}
+.guide{display:grid;gap:12px}.guide-row{display:flex;gap:11px;align-items:flex-start}.num{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:800}.guide-row b{font-size:13px}.guide-row p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow)}.metric span{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;margin-top:5px;letter-spacing:-.5px}.metric em{font-style:normal;color:var(--green);font-size:11px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}.toolbar h3{margin:0;font-size:17px}.actions{display:flex;gap:8px;flex-wrap:wrap}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}th{background:#f7f9fc;color:#718096;text-align:left;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:12px 13px;white-space:nowrap}td{padding:13px;border-top:1px solid #edf1f6;font-size:13px;white-space:nowrap}tbody tr:hover{background:#f9fbff}.rank{font-weight:850;color:#738198}.accname{font-weight:750}.score{font-weight:850;color:var(--blue)}.bar{height:6px;width:72px;background:#eaf0f7;border-radius:9px;display:inline-block;vertical-align:middle;margin-left:7px;overflow:hidden}.bar i{height:100%;display:block;background:linear-gradient(90deg,#4b91f1,#20b8a0);border-radius:9px}.grade{font-size:10px;font-weight:800;border-radius:6px;padding:4px 7px;background:#eaf3ff;color:#246bc5}.grade.gold{background:#fff4d9;color:#a66a00}.grade.green{background:#e6f8ef;color:#128052}.empty{text-align:center;padding:34px 15px;color:var(--muted);font-size:13px}.empty b{display:block;color:#34445b;margin-bottom:5px}.note{margin-top:15px;padding:12px 14px;border-radius:11px;background:#fff9e9;border:1px solid #f4e6bb;color:#85651e;font-size:12px}.footer{text-align:center;color:#98a4b5;font-size:11px;padding:20px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}main{padding:18px 14px 38px}.wrap{padding:18px 14px}.card{padding:16px}.hero{padding:25px 0}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">DKNH <span>STUDIO</span></div>
- <div class="menu-btn" onclick="toggleMenu()">☰</div>
-</header>
-
-<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
-
-<nav class="sidebar" id="sidebar">
- <h2>DKNH STUDIO</h2>
- <a onclick="goHome()">⌂ Trang chủ</a>
- <a onclick="showSection('services')">✦ Dịch vụ</a>
- <a onclick="showSection('dashboard')">▦ Dashboard</a>
- <a onclick="showLogin()">♙ Đăng nhập</a>
- <a onclick="showSection('contact')">✉ Liên hệ</a>
-</nav>
-
-<main id="home">
- <div class="hero">
-  <div>
-   <h1>WELCOME TO<br><span>DKNH STUDIO</span></h1>
-   <p>Nền tảng công nghệ sáng tạo. Thiết kế hiện đại, trải nghiệm mượt mà và những công cụ tiện ích dành cho bạn.</p>
-   <button class="btn" onclick="showSection('services')">Khám phá ngay →</button>
-   <button class="btn" onclick="showLogin()">Đăng nhập</button>
+<header><div class="wrap">
+ <div class="top"><div class="brand"><div class="logo">DKNH</div><div><h1>DKNH STUDIO</h1><p>SMART ACCOUNT ANALYSIS</p></div></div><div class="pill">● LOCAL CHECKER</div></div>
+ <section class="hero"><div class="eyebrow">LIÊN QUÂN MOBILE • ACCOUNT TOOL</div><h2>ACCOUNT <span>CHECKER</span></h2><p>Đọc danh sách tài khoản từ file, phân tích dữ liệu tướng / trang phục / bậc rank và tự động xếp hạng tài khoản nổi bật.</p></section>
+</div></header>
+<main>
+ <section class="grid">
+  <div class="card"><h3>⬆ Tải dữ liệu tài khoản</h3><p class="sub">Chọn file có thông tin thống kê acc để bắt đầu phân tích.</p>
+   <div class="drop" id="drop"><div class="upload-icon">⇧</div><strong>Kéo thả file vào đây</strong><small>hoặc chọn file từ thiết bị của bạn</small><label class="btn primary" for="file">Chọn file dữ liệu</label><input id="file" type="file" accept=".txt,.csv,.json"></div>
+   <div class="fileline" id="filename">Chưa có file nào được chọn.</div>
+   <div class="format"><span class="tag">TXT</span><span class="tag">CSV</span><span class="tag">JSON</span><span class="tag">Không cần mật khẩu</span></div>
   </div>
- </div>
-
- <section id="services">
-  <h2 class="section-title">DỊCH VỤ CỦA CHÚNG TÔI</h2>
-  <div class="cards">
-   <div class="card"><div class="icon">🎨</div><h3>Design Studio</h3><p>Công cụ thiết kế giao diện sáng tạo và hiện đại.</p></div>
-   <div class="card"><div class="icon">💻</div><h3>Web Development</h3><p>Xây dựng website chuyên nghiệp, tương thích mọi thiết bị.</p></div>
-   <div class="card"><div class="icon">⚙️</div><h3>Tools Center</h3><p>Khu vực tiện ích và các công cụ hỗ trợ.</p></div>
-   <div class="card"><div class="icon">🚀</div><h3>Projects</h3><p>Quản lý và giới thiệu các dự án nổi bật.</p></div>
-  </div>
+  <div class="card"><h3>Hướng dẫn nhanh</h3><p class="sub">Dữ liệu càng đầy đủ, điểm đánh giá càng sát hơn.</p><div class="guide">
+   <div class="guide-row"><div class="num">1</div><div><b>Chuẩn bị file</b><p>Mỗi tài khoản nên có tên, số tướng, số skin và rank.</p></div></div>
+   <div class="guide-row"><div class="num">2</div><div><b>Tải file lên</b><p>Tool xử lý trực tiếp trên trình duyệt của bạn.</p></div></div>
+   <div class="guide-row"><div class="num">3</div><div><b>Xem bảng xếp hạng</b><p>Điểm số được tính theo dữ liệu có trong file.</p></div></div>
+  </div></div>
  </section>
-
- <section id="dashboard">
-  <h2 class="section-title">STUDIO DASHBOARD</h2>
-  <div class="cards">
-   <div class="card"><h3>01 / Projects</h3><p>Quản lý dự án</p></div>
-   <div class="card"><h3>02 / Members</h3><p>Thành viên Studio</p></div>
-   <div class="card"><h3>03 / Settings</h3><p>Cài đặt hệ thống</p></div>
-  </div>
+ <section class="metrics">
+  <div class="metric"><span>Tổng tài khoản</span><strong id="total">0</strong><em>Đã đọc</em></div>
+  <div class="metric"><span>Điểm trung bình</span><strong id="avg">—</strong><em>Trên thang 100</em></div>
+  <div class="metric"><span>Acc nổi bật</span><strong id="best">—</strong><em>Điểm cao nhất</em></div>
+  <div class="metric"><span>Tổng skin</span><strong id="skins">0</strong><em>Trong danh sách</em></div>
  </section>
-
- <div class="login" id="login">
-  <h2>ĐĂNG NHẬP</h2>
-  <input type="text" id="username" placeholder="Tên tài khoản">
-  <input type="password" id="password" placeholder="Mật khẩu">
-  <button class="btn" onclick="login()">Đăng nhập</button>
-  <p id="message" style="margin-top:15px;text-align:center"></p>
- </div>
-
- <section id="contact">
-  <h2 class="section-title">LIÊN HỆ</h2>
-  <div class="card" style="text-align:center">
-   <h3>DKNH STUDIO</h3>
-   <p>Cảm ơn bạn đã ghé thăm website!</p>
-  </div>
+ <section class="card">
+  <div class="toolbar"><div><h3>🏆 Bảng xếp hạng tài khoản</h3><p class="sub" style="margin:3px 0 0">Sắp xếp tự động từ điểm cao xuống thấp</p></div><div class="actions"><button class="btn secondary" id="sample">Dữ liệu mẫu</button><button class="btn secondary" id="export" disabled>Xuất CSV</button><button class="btn secondary" id="clear">Xóa dữ liệu</button></div></div>
+  <div class="tablewrap"><table><thead><tr><th>#</th><th>Tài khoản</th><th>Tướng</th><th>Skin</th><th>Skin hiếm</th><th>Rank</th><th>Điểm</th><th>Đánh giá</th></tr></thead><tbody id="rows"><tr><td colspan="8"><div class="empty"><b>Chưa có dữ liệu</b>Tải file hoặc chọn “Dữ liệu mẫu” để xem cách hoạt động.</div></td></tr></tbody></table></div>
+  <div class="note">Lưu ý: Điểm số là thang đánh giá tham khảo dựa trên dữ liệu bạn cung cấp, không phải định giá tài khoản hay xác minh tài khoản từ máy chủ Liên Quân. Không tải lên mật khẩu, OTP hoặc thông tin đăng nhập.</div>
  </section>
+ <div class="footer">DKNH STUDIO © 2026 • Account Checker • Dữ liệu được xử lý ngay trên trình duyệt</div>
 </main>
-
-<footer>© 2026 DKNH STUDIO | Designed with passion</footer>
-
 <script>
-function toggleMenu(){
- document.getElementById('sidebar').classList.toggle('active');
- document.getElementById('overlay').classList.toggle('active');
-}
-function closeMenu(){
- document.getElementById('sidebar').classList.remove('active');
- document.getElementById('overlay').classList.remove('active');
-}
-function showSection(id){
- closeMenu();
- document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-function goHome(){
- closeMenu();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function showLogin(){
- closeMenu();
- document.getElementById('login').style.display='block';
- document.getElementById('login').scrollIntoView({behavior:'smooth'});
-}
-function login(){
- const user=document.getElementById('username').value.trim();
- const pass=document.getElementById('password').value;
- const msg=document.getElementById('message');
- if(!user||!pass){
-  msg.style.color='#ff7777';
-  msg.textContent='Vui lòng nhập đầy đủ thông tin!';
- }else{
-  msg.style.color='#42baff';
-  msg.textContent='Đây là giao diện demo. Cần máy chủ xác thực để đăng nhập thật.';
- }
-}
+const $=s=>document.querySelector(s);let accounts=[];
+const norm=s=>String(s??'').trim();
+function num(v){if(v===undefined||v===null||v==='')return 0;let m=String(v).replace(/,/g,'.').match(/-?\d+(?:\.\d+)?/);return m?Math.max(0,Number(m[0])):0}
+function pick(o,keys){for(const k of keys){const found=Object.keys(o).find(x=>x.toLowerCase().replace(/[\s_-]/g,'')===k.toLowerCase().replace(/[\s_-]/g,''));if(found!==undefined)return o[found]}return 0}
+function rankValue(v){let s=String(v||'').toLowerCase();if(/chiến tướng/.test(s))return 10;if(/cao thủ/.test(s))return 9;if(/tinh anh/.test(s))return 8;if(/kim cương/.test(s))return 7;if(/bạch kim/.test(s))return 6;if(/vàng/.test(s))return 5;if(/bạc/.test(s))return 4;if(/đồng/.test(s))return 3;if(/thách đấu/.test(s))return 10;return 0}
+function score(a){let hero=Math.min(a.heroes/120,1)*25,skin=Math.min(a.skins/250,1)*35,rare=Math.min(a.rare/40,1)*25,rank=rankValue(a.rank)/10*15;return Math.round(hero+skin+rare+rank)}
+function grade(s){return s>=85?['RẤT XỊN','gold']:s>=65?['TỐT','green']:s>=40?['KHÁ','']:['CƠ BẢN','']}
+function normalize(o,i){let a={name:norm(pick(o,['name','ten','account','acc','nickname','username']))||`Tài khoản ${i+1}`,heroes:num(pick(o,['heroes','tuong','sotuong','tongtuong','hero'])),skins:num(pick(o,['skins','skin','soskin','tongskin','trangphuc'])),rare:num(pick(o,['rare','skinrare','skinhiem','hiem','skins hiem'])),rank:norm(pick(o,['rank','hang','bac','muarank']))||'Chưa rõ'};a.score=score(a);return a}
+function parseCSV(text){let lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return[];let sep=lines[0].includes('\t')?'\t':lines[0].includes(';')?';':',';let split=line=>{let out=[],cur='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++}else if(c==='"')q=!q;else if(c===sep&&!q){out.push(cur.trim());cur=''}else cur+=c}out.push(cur.trim());return out};let headers=split(lines[0]);return lines.slice(1).map(line=>{let vals=split(line),o={};headers.forEach((h,i)=>o[h]=vals[i]??'');return o}).filter(o=>Object.values(o).some(Boolean))}
+function parseText(t){let lines=t.split(/\r?\n/).filter(x=>x.trim());if(lines.some(x=>/[,\t;]/.test(x))&&lines.length>1)return parseCSV(t);let out=[],cur={};for(let line of lines){let m=line.match(/^\s*([^:=]+)\s*[:=]\s*(.*?)\s*$/);if(m){let k=m[1].trim();if(/^(acc|account|tài khoản|ten|name)$/i.test(k)&&Object.keys(cur).length){out.push(cur);cur={}}cur[k]=m[2]}}if(Object.keys(cur).length)out.push(cur);return out}
+function loadObjects(objs){accounts=objs.map(normalize).filter(a=>a.heroes||a.skins||a.rare||a.rank!=='Chưa rõ'||a.name).sort((a,b)=>b.score-a.score);render()}
+function render(){let total=accounts.length,avg=total?Math.round(accounts.reduce((s,a)=>s+a.score,0)/total):0;$('#total').textContent=total;$('#avg').textContent=total?avg+'/100':'—';$('#best').textContent=total?accounts[0].score+'/100':'—';$('#skins').textContent=accounts.reduce((s,a)=>s+a.skins,0).toLocaleString('vi-VN');$('#export').disabled=!total;
+$('#rows').innerHTML=total?accounts.map((a,i)=>{let g=grade(a.score);return `<tr><td class="rank">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td class="accname">${esc(a.name)}</td><td>${a.heroes}</td><td>${a.skins}</td><td>${a.rare}</td><td>${esc(a.rank)}</td><td><span class="score">${a.score}/100</span><span class="bar"><i style="width:${a.score}%"></i></span></td><td><span class="grade ${g[1]}">${g[0]}</span></td></tr>`}).join(''):`<tr><td colspan="8"><div class="empty"><b>Chưa có dữ liệu</b>Tải file hoặc chọn “Dữ liệu mẫu” để xem cách hoạt động.</div></td></tr>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function handle(file){if(!file)return;$('#filename').textContent='Đang đọc: '+file.name;try{let t=await file.text(),data;if(file.name.toLowerCase().endsWith('.json')){let j=JSON.parse(t);data=Array.isArray(j)?j:(j.accounts||j.data||[j])}else data=parseText(t);if(!data.length)throw Error('Không tìm thấy dữ liệu dạng bảng hoặc các dòng Tên: Giá trị.');loadObjects(data);$('#filename').textContent=`Đã đọc ${accounts.length} tài khoản từ ${file.name}.`}catch(e){$('#filename').textContent='Lỗi: '+e.message;}}
+$('#file').addEventListener('change',e=>handle(e.target.files[0]));
+const drop=$('#drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',e=>handle(e.dataTransfer.files[0]));
+$('#sample').onclick=()=>{loadObjects([{name:'Acc Sưu Tầm',heroes:112,skins:185,rare:28,rank:'Cao Thủ'},{name:'Acc Chiến Tướng',heroes:120,skins:230,rare:35,rank:'Chiến Tướng'},{name:'Acc Cơ Bản',heroes:65,skins:48,rare:3,rank:'Kim Cương'},{name:'Acc Nhiều Tướng',heroes:105,skins:120,rare:12,rank:'Tinh Anh'}]);$('#filename').textContent='Đang xem dữ liệu mẫu minh họa.'};
+$('#clear').onclick=()=>{accounts=[];$('#file').value='';$('#filename').textContent='Chưa có file nào được chọn.';render()};
+$('#export').onclick=()=>{let header=['Ten tai khoan','Tuong','Skin','Skin hiem','Rank','Diem'];let lines=[header,...accounts.map(a=>[a.name,a.heroes,a.skins,a.rare,a.rank,a.score])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','));let blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DKNH_LienQuan_Ranking.csv';a.click();URL.revokeObjectURL(url)};
 </script>
-</body>
-</html>
+</body></html>
